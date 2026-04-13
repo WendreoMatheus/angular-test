@@ -1,0 +1,64 @@
+<div class="dashboard-container" *ngIf="!isLoading">
+  <h2>Dashboard</h2>
+
+  <div class="stats-grid">
+    <div class="stat-card">
+      <div class="stat-value">{{ totalTasks }}</div>
+      <div class="stat-label">Total Tasks</div>
+    </div>
+    <div class="stat-card stat-todo">
+      <div class="stat-value">{{ todoCount }}</div>
+      <div class="stat-label">To Do</div>
+    </div>
+    <div class="stat-card stat-progress">
+      <div class="stat-value">{{ inProgressCount }}</div>
+      <div class="stat-label">In Progress</div>
+    </div>
+    <div class="stat-card stat-done">
+      <div class="stat-value">{{ doneCount }}</div>
+      <div class="stat-label">Done</div>
+    </div>
+  </div>
+
+  <div class="dashboard-row">
+    <div class="dashboard-section">
+      <h3>Completion</h3>
+      <div class="progress-bar">
+        <div class="progress-fill" [style.width.%]="getCompletionPercentage()"></div>
+      </div>
+      <p class="progress-text">{{ getCompletionPercentage() }}% complete</p>
+    </div>
+
+    <div class="dashboard-section" *ngIf="criticalCount > 0">
+      <h3>Critical Tasks</h3>
+      <p class="critical-alert">{{ criticalCount }} critical task(s) need attention!</p>
+    </div>
+  </div>
+
+  <div class="dashboard-section">
+    <h3>Overdue Tasks</h3>
+    <div class="task-table" *ngIf="overdueTasks.length > 0">
+      <div class="table-row" *ngFor="let task of overdueTasks">
+        <a [routerLink]="['/tasks', task.id]" class="task-link">{{ task.title }}</a>
+        <span class="task-assignee">{{ getAssigneeName(task.assigneeId) }}</span>
+        <span class="overdue-date">Due: {{ task.dueDate | date:'shortDate' }}</span>
+      </div>
+    </div>
+    <p *ngIf="overdueTasks.length === 0" class="no-data">No overdue tasks.</p>
+  </div>
+
+  <div class="dashboard-section">
+    <h3>Recent Tasks</h3>
+    <div class="task-table">
+      <div class="table-row" *ngFor="let task of recentTasks">
+        <a [routerLink]="['/tasks', task.id]" class="task-link">{{ task.title }}</a>
+        <span class="task-status-badge" [ngClass]="'status-' + task.status">{{ task.status }}</span>
+        <span class="task-priority-badge" [ngClass]="'priority-' + task.priority">{{ task.priority }}</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="isLoading">
+  <p>Loading dashboard...</p>
+</div>

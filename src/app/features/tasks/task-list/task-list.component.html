@@ -1,0 +1,39 @@
+<div class="task-list-container">
+  <div class="task-list-header">
+    <h2>Tasks</h2>
+    <a routerLink="/tasks/new" class="btn-create">+ New Task</a>
+  </div>
+
+  <div class="filters">
+    <button
+      *ngFor="let status of ['all', 'todo', 'in-progress', 'done']"
+      [class.active]="selectedStatus === status"
+      (click)="filterByStatus(status)">
+      {{ status === 'all' ? 'All' : getStatusLabel(status) }}
+    </button>
+  </div>
+
+  <app-loading-spinner [isLoading]="isLoading" message="Loading tasks..."></app-loading-spinner>
+
+  <div class="task-grid" *ngIf="!isLoading">
+    <!-- [D1] INTENTIONAL: No trackBy function in ngFor -->
+    <div class="task-card" *ngFor="let task of filteredTasks" [routerLink]="['/tasks', task.id]">
+      <div class="task-header">
+        <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">
+          {{ task.priority }}
+        </span>
+        <span class="task-status">{{ getStatusLabel(task.status) }}</span>
+      </div>
+      <h3 class="task-title">{{ task.title }}</h3>
+      <p class="task-description">{{ task.description | truncate:80 }}</p>
+      <div class="task-meta">
+        <span class="task-date">{{ task.createdAt | timeAgo }}</span>
+        <span class="task-due" *ngIf="task.dueDate">Due: {{ task.dueDate | date:'shortDate' }}</span>
+      </div>
+    </div>
+
+    <div class="empty-state" *ngIf="filteredTasks.length === 0">
+      <p>No tasks found.</p>
+    </div>
+  </div>
+</div>

@@ -1,0 +1,123 @@
+.dashboard-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+
+  h2 { margin: 0 0 24px; color: #1a1a2e; }
+}
+
+.stats-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.stat-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  text-align: center;
+
+  .stat-value {
+    font-size: 2rem;
+    font-weight: 700;
+    color: #1a1a2e;
+  }
+  .stat-label {
+    color: #999;
+    font-size: 0.9rem;
+    margin-top: 4px;
+  }
+
+  &.stat-todo { border-left: 4px solid #3498db; }
+  &.stat-progress { border-left: 4px solid #e67e22; }
+  &.stat-done { border-left: 4px solid #27ae60; }
+}
+
+.dashboard-row {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+.dashboard-section {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 16px;
+
+  h3 { margin: 0 0 16px; color: #1a1a2e; }
+}
+
+.progress-bar {
+  width: 100%;
+  height: 12px;
+  background: #ecf0f1;
+  border-radius: 6px;
+  overflow: hidden;
+
+  .progress-fill {
+    height: 100%;
+    background: #27ae60;
+    border-radius: 6px;
+    transition: width 0.3s;
+  }
+}
+
+.progress-text {
+  margin: 8px 0 0;
+  color: #666;
+  font-size: 0.9rem;
+}
+
+.critical-alert {
+  color: #e74c3c;
+  font-weight: 600;
+  font-size: 1.1rem;
+}
+
+.task-table {
+  .table-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 0;
+    border-bottom: 1px solid #f0f0f0;
+    &:last-child { border-bottom: none; }
+  }
+
+  .task-link {
+    color: #3498db;
+    text-decoration: none;
+    flex: 1;
+    &:hover { text-decoration: underline; }
+  }
+
+  .task-assignee { color: #666; font-size: 0.9rem; }
+  .overdue-date { color: #e74c3c; font-size: 0.85rem; font-weight: 500; }
+}
+
+.task-status-badge, .task-priority-badge {
+  font-size: 0.75rem;
+  padding: 2px 8px;
+  border-radius: 4px;
+  text-transform: capitalize;
+  margin-left: 8px;
+}
+
+.status-todo { background: #ecf0f1; }
+.status-in-progress { background: #fef5e7; color: #e67e22; }
+.status-done { background: #eafaf1; color: #27ae60; }
+
+.priority-critical { background: #e74c3c; color: #fff; }
+.priority-high { background: #e67e22; color: #fff; }
+.priority-medium { background: #f1c40f; color: #333; }
+.priority-low { background: #95a5a6; color: #fff; }
+
+.no-data { color: #999; font-style: italic; }
+
+.loading { text-align: center; padding: 48px; color: #999; }

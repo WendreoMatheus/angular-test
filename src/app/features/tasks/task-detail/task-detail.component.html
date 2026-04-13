@@ -1,0 +1,56 @@
+<div class="task-detail-container" *ngIf="!isLoading && task">
+  <div class="task-detail-header">
+    <button class="btn-back" (click)="goBack()">← Back to Tasks</button>
+    <div class="task-actions">
+      <a [routerLink]="['/tasks', task.id, 'edit']" class="btn-edit">Edit</a>
+      <button class="btn-delete" (click)="deleteTask()">Delete</button>
+    </div>
+  </div>
+
+  <div class="task-detail-card">
+    <div class="task-detail-top">
+      <span class="task-priority" [ngClass]="'priority-' + task.priority">
+        {{ task.priority }}
+      </span>
+      <span class="task-status" [ngClass]="getStatusClass(task.status)">
+        {{ task.status }}
+      </span>
+    </div>
+
+    <h1>{{ task.title }}</h1>
+    <p class="description">{{ task.description }}</p>
+
+    <div class="task-info-grid">
+      <div class="info-item">
+        <label>Assignee</label>
+        <span>{{ assignee?.displayName || 'Unassigned' }}</span>
+      </div>
+      <div class="info-item">
+        <label>Created</label>
+        <span>{{ task.createdAt | timeAgo }}</span>
+      </div>
+      <div class="info-item">
+        <label>Due Date</label>
+        <span>{{ task.dueDate | date:'mediumDate' }}</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="comments-section">
+    <h3>Comments ({{ comments.length }})</h3>
+    <div class="comment" *ngFor="let comment of comments">
+      <div class="comment-header">
+        <strong>User #{{ comment.userId }}</strong>
+        <span class="comment-date">{{ comment.createdAt | timeAgo }}</span>
+      </div>
+      <p class="comment-content">{{ comment.content }}</p>
+    </div>
+    <div class="no-comments" *ngIf="comments.length === 0">
+      <p>No comments yet.</p>
+    </div>
+  </div>
+</div>
+
+<div class="loading" *ngIf="isLoading">
+  <p>Loading task details...</p>
+</div>

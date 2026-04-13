@@ -1,0 +1,110 @@
+.task-list-container {
+  padding: 24px;
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+.task-list-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 24px;
+
+  h2 { margin: 0; color: #1a1a2e; }
+
+  .btn-create {
+    background: #27ae60;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 4px;
+    text-decoration: none;
+    font-weight: 500;
+    &:hover { background: #219a52; }
+  }
+}
+
+.filters {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 20px;
+
+  button {
+    padding: 8px 16px;
+    border: 1px solid #ddd;
+    border-radius: 20px;
+    background: #fff;
+    cursor: pointer;
+    text-transform: capitalize;
+    &.active {
+      background: #3498db;
+      color: #fff;
+      border-color: #3498db;
+    }
+    &:hover:not(.active) { background: #f0f0f0; }
+  }
+}
+
+.task-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+  gap: 16px;
+}
+
+.task-card {
+  background: #fff;
+  border: 1px solid #e0e0e0;
+  border-radius: 8px;
+  padding: 16px;
+  cursor: pointer;
+  transition: box-shadow 0.2s;
+  &:hover { box-shadow: 0 4px 12px rgba(0,0,0,0.1); }
+}
+
+.task-header {
+  display: flex;
+  justify-content: space-between;
+  margin-bottom: 8px;
+}
+
+.task-priority {
+  font-size: 0.75rem;
+  font-weight: 600;
+  text-transform: uppercase;
+  padding: 2px 8px;
+  border-radius: 4px;
+  &.priority-critical { background: #e74c3c; color: #fff; }
+  &.priority-high { background: #e67e22; color: #fff; }
+  &.priority-medium { background: #f1c40f; color: #333; }
+  &.priority-low { background: #95a5a6; color: #fff; }
+}
+
+.task-status {
+  font-size: 0.8rem;
+  color: #666;
+}
+
+.task-title {
+  margin: 8px 0;
+  font-size: 1.1rem;
+  color: #333;
+}
+
+.task-description {
+  color: #666;
+  font-size: 0.9rem;
+  margin: 0 0 12px;
+}
+
+.task-meta {
+  display: flex;
+  justify-content: space-between;
+  font-size: 0.8rem;
+  color: #999;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 48px;
+  color: #999;
+  grid-column: 1 / -1;
+}

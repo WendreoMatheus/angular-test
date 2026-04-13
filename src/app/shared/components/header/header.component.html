@@ -1,0 +1,22 @@
+<header class="app-header">
+  <div class="header-brand">
+    <h1><a routerLink="/">Task Manager</a></h1>
+  </div>
+
+  <nav class="header-nav" *ngIf="currentUser">
+    <a routerLink="/dashboard" routerLinkActive="active">Dashboard</a>
+    <a routerLink="/tasks" routerLinkActive="active">Tasks</a>
+    <a routerLink="/users" routerLinkActive="active">Users</a>
+  </nav>
+
+  <div class="header-user" *ngIf="currentUser">
+    <!-- [A2] INTENTIONAL: XSS vulnerability -- innerHTML with unsanitized user data -->
+    <span class="user-name" [innerHTML]="currentUser.displayName"></span>
+    <span class="user-role">({{ currentUser.role }})</span>
+    <button class="btn-logout" (click)="logout()">Logout</button>
+  </div>
+
+  <div class="header-user" *ngIf="!currentUser">
+    <a routerLink="/login">Login</a>
+  </div>
+</header>

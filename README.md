@@ -1,27 +1,41 @@
-# TaskManagementPlatform
+# Task Management Platform
 
-This project was generated with [Angular CLI](https://github.com/angular/angular-cli) version 18.2.21.
+A legacy Angular 18 task management application used as a **technical assessment** for Senior Backend-Heavy Full Stack Engineer candidates.
 
-## Development server
+## Quick Start
 
-Run `ng serve` for a dev server. Navigate to `http://localhost:4200/`. The application will automatically reload if you change any of the source files.
+```bash
+npm install
+npm start
+```
 
-## Code scaffolding
+This starts both:
+- **Angular app** at http://localhost:4200
+- **Mock API** (json-server) at http://localhost:3001
 
-Run `ng generate component component-name` to generate a new component. You can also use `ng generate directive|pipe|service|class|guard|interface|enum|module`.
+## Login Credentials
 
-## Build
+- **Username:** `admin`
+- **Password:** `admin123`
 
-Run `ng build` to build the project. The build artifacts will be stored in the `dist/` directory.
+## Assessment
 
-## Running unit tests
+See [docs/ASSESSMENT.md](docs/ASSESSMENT.md) for candidate instructions.
 
-Run `ng test` to execute the unit tests via [Karma](https://karma-runner.github.io).
+## Tech Stack
 
-## Running end-to-end tests
+- Angular 18 (Standalone Components)
+- TypeScript
+- SCSS
+- json-server (Mock API)
+- Karma + Jasmine (Testing)
 
-Run `ng e2e` to execute the end-to-end tests via a platform of your choice. To use this command, you need to first add a package that implements end-to-end testing capabilities.
+## Available Scripts
 
-## Further help
-
-To get more help on the Angular CLI use `ng help` or go check out the [Angular CLI Overview and Command Reference](https://angular.dev/tools/cli) page.
+| Command | Description |
+|---|---|
+| `npm start` | Start app + API concurrently |
+| `npm run start:app` | Start Angular app only |
+| `npm run api` | Start mock API only |
+| `npm test` | Run unit tests |
+| `npm run build` | Production build |

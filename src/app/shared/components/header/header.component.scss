@@ -1,0 +1,53 @@
+.app-header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 0 24px;
+  height: 60px;
+  background: #1a1a2e;
+  color: #fff;
+  box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+
+  .header-brand {
+    h1 {
+      margin: 0;
+      font-size: 1.25rem;
+      a {
+        color: #fff;
+        text-decoration: none;
+      }
+    }
+  }
+
+  .header-nav {
+    display: flex;
+    gap: 16px;
+    a {
+      color: #ccc;
+      text-decoration: none;
+      padding: 8px 12px;
+      border-radius: 4px;
+      &:hover, &.active {
+        color: #fff;
+        background: rgba(255, 255, 255, 0.1);
+      }
+    }
+  }
+
+  .header-user {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    .user-name { font-weight: 500; }
+    .user-role { font-size: 0.8rem; opacity: 0.7; }
+    .btn-logout {
+      background: #e74c3c;
+      color: #fff;
+      border: none;
+      padding: 6px 12px;
+      border-radius: 4px;
+      cursor: pointer;
+      &:hover { background: #c0392b; }
+    }
+  }
+}
