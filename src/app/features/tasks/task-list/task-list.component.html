@@ -16,7 +16,6 @@
   <app-loading-spinner [isLoading]="isLoading" message="Loading tasks..."></app-loading-spinner>
 
   <div class="task-grid" *ngIf="!isLoading">
-    <!-- [D1] INTENTIONAL: No trackBy function in ngFor -->
     <div class="task-card" *ngFor="let task of filteredTasks" [routerLink]="['/tasks', task.id]">
       <div class="task-header">
         <span class="task-priority" [ngClass]="getPriorityClass(task.priority)">

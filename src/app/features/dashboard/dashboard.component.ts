@@ -27,11 +27,9 @@ export class DashboardComponent implements OnInit {
   overdueTasks: Task[] = [];
   recentTasks: Task[] = [];
 
-  // INTENTIONAL: Direct HTTP calls instead of using a service
   constructor(private http: HttpClient) {}
 
   ngOnInit(): void {
-    // INTENTIONAL: Multiple subscribes without cleanup, inline data processing
     this.http.get<Task[]>(`${environment.apiUrl}/tasks`).subscribe(tasks => {
       this.tasks = tasks;
       this.totalTasks = tasks.length;

@@ -15,12 +15,10 @@ export class AuthService {
   }
 
   private loadStoredUser(): void {
-    // [A1] INTENTIONAL: JWT stored in localStorage (vulnerable to XSS)
     const token = localStorage.getItem('auth_token');
     if (token) {
       try {
         const decoded: any = jwtDecode(token);
-        // INTENTIONAL: No expiry check on the token
         this.currentUserSubject.next(decoded.user);
       } catch {
         localStorage.removeItem('auth_token');
@@ -31,7 +29,6 @@ export class AuthService {
   login(username: string, password: string): Observable<any> {
     return this.http.post(`${environment.apiUrl}/auth/login`, { username, password }).pipe(
       tap((response: any) => {
-        // [A1] INTENTIONAL: Storing token in localStorage
         localStorage.setItem('auth_token', response.token);
         const decoded: any = jwtDecode(response.token);
         this.currentUserSubject.next(decoded.user);
@@ -49,7 +46,6 @@ export class AuthService {
   }
 
   isAuthenticated(): boolean {
-    // INTENTIONAL: Only checks if token exists, never checks expiry
     return !!this.getToken();
   }
 

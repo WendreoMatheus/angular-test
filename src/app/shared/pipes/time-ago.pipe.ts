@@ -1,7 +1,5 @@
 import { Pipe, PipeTransform } from '@angular/core';
 
-// [D2] INTENTIONAL: pure: false causes this pipe to recalculate on every
-// change detection cycle, which is a performance problem
 @Pipe({
   name: 'timeAgo',
   standalone: true,

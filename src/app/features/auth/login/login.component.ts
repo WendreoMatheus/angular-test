@@ -41,7 +41,6 @@ export class LoginComponent {
         this.isLoading = false;
         this.errorMessage = 'Invalid credentials';
 
-        // [A3] INTENTIONAL: Password exposed in URL query parameters
         this.router.navigate(['/login'], {
           queryParams: {
             error: 'true',

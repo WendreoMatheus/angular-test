@@ -3,7 +3,6 @@ import { LoginComponent } from './login.component';
 import { HttpClientTestingModule } from '@angular/common/http/testing';
 import { RouterTestingModule } from '@angular/router/testing';
 
-// [B4] INTENTIONAL: Test assertions are logically wrong
 describe('LoginComponent', () => {
   let component: LoginComponent;
   let fixture: ComponentFixture<LoginComponent>;
@@ -26,12 +25,10 @@ describe('LoginComponent', () => {
     component.username = '';
     component.password = '';
     component.onSubmit();
-    // INTENTIONAL: Wrong assertion -- checks for wrong message
     expect(component.errorMessage).toBe('Login failed');
   });
 
   it('should not be loading initially', () => {
-    // INTENTIONAL: Wrong assertion -- toBeTruthy instead of toBeFalsy
     expect(component.isLoading).toBeTruthy();
   });
 });

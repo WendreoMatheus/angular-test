@@ -1,7 +1,8 @@
 {
   "permissions": {
     "allow": [
-      "Bash(npx -y @angular/cli@18 new task-management-platform --directory=. --style=scss --routing=true --standalone=true --strict=true --ssr=false --skip-git=false --skip-tests=false --prefix=app --package-manager=npm)"
+      "Bash(npx -y @angular/cli@18 new task-management-platform --directory=. --style=scss --routing=true --standalone=true --strict=true --ssr=false --skip-git=false --skip-tests=false --prefix=app --package-manager=npm)",
+      "Bash(npm install:*)"
     ]
   }
 }

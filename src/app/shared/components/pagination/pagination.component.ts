@@ -55,8 +55,6 @@ export class PaginationComponent {
   @Input() currentPage = 1;
   @Output() pageChange = new EventEmitter<number>();
 
-  // [B1] INTENTIONAL BUG: Math.floor instead of Math.ceil
-  // This causes the last page of items to be unreachable
   get totalPages(): number {
     return Math.floor(this.totalItems / this.pageSize);
   }

@@ -1,4 +1,3 @@
-// [A3] INTENTIONAL: API key hardcoded in source code
 export const environment = {
   production: false,
   apiUrl: 'http://localhost:3001/api',

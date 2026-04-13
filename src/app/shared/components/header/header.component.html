@@ -10,7 +10,6 @@
   </nav>
 
   <div class="header-user" *ngIf="currentUser">
-    <!-- [A2] INTENTIONAL: XSS vulnerability -- innerHTML with unsanitized user data -->
     <span class="user-name" [innerHTML]="currentUser.displayName"></span>
     <span class="user-role">({{ currentUser.role }})</span>
     <button class="btn-logout" (click)="logout()">Logout</button>

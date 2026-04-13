@@ -21,7 +21,6 @@ export class TaskService {
     return this.http.post<Task>(`${environment.apiUrl}/tasks`, task);
   }
 
-  // [B3] INTENTIONAL BUG: Uses POST instead of PUT for updating
   updateTask(id: number, task: Partial<Task>): Observable<Task> {
     return this.http.post<Task>(`${environment.apiUrl}/tasks/${id}`, task);
   }

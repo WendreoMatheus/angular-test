@@ -7,8 +7,6 @@ import { TimeAgoPipe } from '../../../shared/pipes/time-ago.pipe';
 import { TruncatePipe } from '../../../shared/pipes/truncate.pipe';
 import { LoadingSpinnerComponent } from '../../../shared/components/loading-spinner/loading-spinner.component';
 
-// [D1] INTENTIONAL: No trackBy in the template ngFor
-// [D2] INTENTIONAL: Default change detection when OnPush would be appropriate
 @Component({
   selector: 'app-task-list',
   standalone: true,
@@ -30,7 +28,6 @@ export class TaskListComponent implements OnInit {
 
   loadTasks(): void {
     this.isLoading = true;
-    // INTENTIONAL: subscribes without cleanup
     this.taskService.getTasks().subscribe(tasks => {
       this.tasks = tasks;
       this.filteredTasks = tasks;

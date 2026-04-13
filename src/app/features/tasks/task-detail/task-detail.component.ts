@@ -27,8 +27,6 @@ export class TaskDetailComponent implements OnInit {
     private apiService: ApiService
   ) {}
 
-  // [C1] INTENTIONAL: Nested subscribes -- callback hell
-  // Should use switchMap/combineLatest/forkJoin
   ngOnInit(): void {
     this.route.params.subscribe(params => {
       const taskId = +params['id'];

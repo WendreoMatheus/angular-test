@@ -7,13 +7,11 @@ const cache = new Map<string, HttpResponse<unknown>>();
 export const cacheInterceptor: HttpInterceptorFn = (req, next) => {
   // Only cache GET requests
   if (req.method !== 'GET') {
-    // INTENTIONAL: Does NOT invalidate cache on POST/PUT/DELETE
     return next(req);
   }
 
   const cached = cache.get(req.urlWithParams);
   if (cached) {
-    // INTENTIONAL: No TTL -- cached forever until page reload
     return of(cached.clone());
   }
 

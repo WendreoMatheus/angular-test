@@ -59,14 +59,11 @@ export class TaskFormComponent implements OnInit {
     if (this.isEditing && this.taskId) {
       this.taskService.updateTask(this.taskId, data).subscribe(() => {
         this.isSubmitting = false;
-        // [B5] INTENTIONAL: Form is NOT reset after submission
-        // This can cause duplicate submissions
         this.router.navigate(['/tasks', this.taskId]);
       });
     } else {
       this.taskService.createTask(data).subscribe(() => {
         this.isSubmitting = false;
-        // [B5] INTENTIONAL: Form is NOT reset, submit button not disabled properly
         this.router.navigate(['/tasks']);
       });
     }

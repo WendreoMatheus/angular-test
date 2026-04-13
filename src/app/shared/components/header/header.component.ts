@@ -17,7 +17,6 @@ export class HeaderComponent implements OnInit {
   constructor(private authService: AuthService) {}
 
   ngOnInit(): void {
-    // INTENTIONAL: subscribes without unsubscribing -- memory leak
     this.authService.currentUser$.subscribe(user => {
       this.currentUser = user;
     });
