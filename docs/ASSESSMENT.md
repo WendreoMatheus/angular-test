@@ -4,7 +4,7 @@
 
 Welcome! You are joining a team that maintains a legacy **Task Management Platform** built with Angular 18. The previous team left behind significant technical debt, security vulnerabilities, and missing test coverage. Your job is to improve this codebase.
 
-This assessment evaluates your ability to identify issues, fix bugs, refactor code, and demonstrate senior-level engineering judgment -- skills directly relevant to the role.
+This assessment evaluates your ability to identify issues, fix bugs, and demonstrate senior-level engineering judgment -- skills directly relevant to the role.
 
 ## Time Limit
 
@@ -25,38 +25,29 @@ This starts both the Angular app (http://localhost:4200) and the mock API (http:
 
 ---
 
-## Task 1: Bug Fixes & Security Audit (20 minutes)
+## Task 1: Bug Fixes & Security Audit (30 minutes)
 
 ### Part A: Bug Fixes
+
 The application has several bugs. Find and fix as many as you can.
 
-For each bug you find, document:
-- **Location** (file path and line number)
-- **Description** (what's wrong)
-- **Root Cause** (why it happens)
-- **Fix** (what you changed)
+For each bug you find, briefly document in a `FINDINGS.md` file:
+- **Location** (file path)
+- **What's wrong** (one sentence)
+- **Fix applied** (one sentence)
 
 ### Part B: Security Audit
-Perform a security review of the codebase. Identify vulnerabilities, assess their severity (Critical / High / Medium / Low), and fix the Critical and High ones.
 
-Create a `SECURITY_FINDINGS.md` file in the project root documenting all findings.
+Perform a security review of the codebase. In the same `FINDINGS.md` file, list each vulnerability you find with:
+- **Location** (file path)
+- **Severity** (Critical / High / Medium / Low)
+- **Description** (one sentence)
 
----
-
-## Task 2: Refactoring (15 minutes)
-
-The codebase contains several anti-patterns and code quality issues. Choose the **two most impactful areas** and refactor them.
-
-For each refactoring:
-- Explain what was wrong (which principle was violated)
-- Explain your approach and reasoning
-- Ensure existing functionality is preserved
-
-**Hint:** Pay attention to how RxJS observables are used and how errors are handled.
+Fix the **Critical** and **High** severity issues. You may leave Medium/Low as documented only.
 
 ---
 
-## Task 3: Code Review (10 minutes)
+## Task 2: Code Review (15 minutes)
 
 Open `docs/CODE_REVIEW_EXERCISE.md`. It contains a simulated Pull Request diff introducing a "Task Export" feature.
 
@@ -73,7 +64,7 @@ Be specific and constructive -- explain *why* something is a problem and suggest
 ## Deliverables
 
 1. **Your code changes** -- committed with meaningful commit messages
-2. **SECURITY_FINDINGS.md** -- your security audit report
+2. **FINDINGS.md** -- your bug fixes and security findings (single file)
 3. **CODE_REVIEW_EXERCISE.md** -- with your inline review comments
 4. **SOLUTION_NOTES.md** (optional) -- documenting your approach, trade-offs, and what you would do with more time
 
@@ -81,8 +72,7 @@ Be specific and constructive -- explain *why* something is a problem and suggest
 
 - **Correctness** of bug fixes
 - **Depth** of security analysis
-- **Quality** of refactoring (SOLID principles, clean code)
 - **Thoroughness** of code review
-- **Communication** -- clear explanations and documentation
+- **Communication** -- clear, concise explanations
 
 Good luck!
